@@ -132,8 +132,16 @@ python -m venv .venv
 .\.venv\Scripts\python -m pip install -r requirements.txt
 ~~~
 
-On a fresh checkout, copy `.env.example` to `.env` and set `LLM_API_KEY` in that local file. The example selects
-Groq's OpenAI-compatible endpoint and `openai/gpt-oss-20b`. A grader can set `LLM_BASE_URL`, `LLM_MODEL`,
+On a fresh checkout, run `Copy-Item .env.example .env` in PowerShell from the project root (the folder
+containing `llm.py`). Open `.env` and paste your Groq key after `LLM_API_KEY=` on the third line.
+
+~~~dotenv
+LLM_BASE_URL=https://api.groq.com/openai/v1
+LLM_MODEL=openai/gpt-oss-20b
+LLM_API_KEY=
+~~~
+
+Keep your key in the local, Git-ignored `.env` file. A grader can set `LLM_BASE_URL`, `LLM_MODEL`,
 `LLM_API_KEY`, and optionally `LLM_EXTRA` in the shell to supply a complete alternative profile.
 
 ~~~powershell
